@@ -1,3 +1,5 @@
+![configdiff](docs/images/header.png)
+
 # configdiff
 
 Semantic, human-grade diffs for YAML/JSON/HCL/TOML configuration files.
