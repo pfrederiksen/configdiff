@@ -30,7 +30,7 @@ func GenerateSideBySide(changes []diff.Change, opts Options) string {
 	b.WriteString("\n")
 	b.WriteString(strings.Repeat("─", 80))
 	b.WriteString("\n")
-	b.WriteString(fmt.Sprintf("%-38s | %-38s\n", "Old Value", "New Value"))
+	fmt.Fprintf(&b, "%-38s | %-38s\n", "Old Value", "New Value")
 	b.WriteString(strings.Repeat("─", 80))
 	b.WriteString("\n")
 	
@@ -44,7 +44,7 @@ func GenerateSideBySide(changes []diff.Change, opts Options) string {
 			path = "..." + path[len(path)-73:]
 		}
 		
-		b.WriteString(fmt.Sprintf("%s\n", path))
+		fmt.Fprintf(&b, "%s\n", path)
 		
 		switch change.Type {
 		case diff.ChangeTypeAdd:
@@ -53,7 +53,7 @@ func GenerateSideBySide(changes []diff.Change, opts Options) string {
 			if !opts.NoColor {
 				newVal = green(newVal)
 			}
-			b.WriteString(fmt.Sprintf("  %-36s | %s\n", oldVal, newVal))
+			fmt.Fprintf(&b, "  %-36s | %s\n", oldVal, newVal)
 			
 		case diff.ChangeTypeRemove:
 			oldVal := formatValue(change.OldValue, opts.MaxValueLength)
@@ -61,7 +61,7 @@ func GenerateSideBySide(changes []diff.Change, opts Options) string {
 				oldVal = red(oldVal)
 			}
 			newVal := "(removed)"
-			b.WriteString(fmt.Sprintf("  %-36s | %s\n", oldVal, newVal))
+			fmt.Fprintf(&b, "  %-36s | %s\n", oldVal, newVal)
 			
 		case diff.ChangeTypeModify:
 			oldVal := formatValue(change.OldValue, opts.MaxValueLength)
@@ -70,12 +70,12 @@ func GenerateSideBySide(changes []diff.Change, opts Options) string {
 				oldVal = yellow(oldVal)
 				newVal = yellow(newVal)
 			}
-			b.WriteString(fmt.Sprintf("  %-36s | %s\n", oldVal, newVal))
+			fmt.Fprintf(&b, "  %-36s | %s\n", oldVal, newVal)
 			
 		case diff.ChangeTypeMove:
 			oldVal := formatValue(change.OldValue, opts.MaxValueLength)
 			newVal := formatValue(change.NewValue, opts.MaxValueLength)
-			b.WriteString(fmt.Sprintf("  %-36s → %s\n", oldVal, newVal))
+			fmt.Fprintf(&b, "  %-36s → %s\n", oldVal, newVal)
 		}
 		
 		b.WriteString("\n")

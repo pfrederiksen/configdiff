@@ -17,9 +17,9 @@ func GenerateGitDiff(changes []diff.Change, oldFile, newFile string) string {
 	var b strings.Builder
 	
 	// Git diff header
-	b.WriteString(fmt.Sprintf("diff --configdiff a/%s b/%s\n", oldFile, newFile))
-	b.WriteString(fmt.Sprintf("--- a/%s\n", oldFile))
-	b.WriteString(fmt.Sprintf("+++ b/%s\n", newFile))
+	fmt.Fprintf(&b, "diff --configdiff a/%s b/%s\n", oldFile, newFile)
+	fmt.Fprintf(&b, "--- a/%s\n", oldFile)
+	fmt.Fprintf(&b, "+++ b/%s\n", newFile)
 	
 	// Group changes by path for better readability
 	pathChanges := make(map[string][]diff.Change)
@@ -36,28 +36,28 @@ func GenerateGitDiff(changes []diff.Change, oldFile, newFile string) string {
 	
 	// Output changes grouped by path
 	for _, basePath := range paths {
-		b.WriteString(fmt.Sprintf("@@ %s @@\n", basePath))
+		fmt.Fprintf(&b, "@@ %s @@\n", basePath)
 		
 		for _, change := range pathChanges[basePath] {
 			switch change.Type {
 			case diff.ChangeTypeAdd:
 				val := formatValue(change.NewValue, 0)
-				b.WriteString(fmt.Sprintf("+%s: %s\n", change.Path, val))
+				fmt.Fprintf(&b, "+%s: %s\n", change.Path, val)
 				
 			case diff.ChangeTypeRemove:
 				val := formatValue(change.OldValue, 0)
-				b.WriteString(fmt.Sprintf("-%s: %s\n", change.Path, val))
+				fmt.Fprintf(&b, "-%s: %s\n", change.Path, val)
 				
 			case diff.ChangeTypeModify:
 				oldVal := formatValue(change.OldValue, 0)
 				newVal := formatValue(change.NewValue, 0)
-				b.WriteString(fmt.Sprintf("-%s: %s\n", change.Path, oldVal))
-				b.WriteString(fmt.Sprintf("+%s: %s\n", change.Path, newVal))
+				fmt.Fprintf(&b, "-%s: %s\n", change.Path, oldVal)
+				fmt.Fprintf(&b, "+%s: %s\n", change.Path, newVal)
 				
 			case diff.ChangeTypeMove:
 				oldVal := formatValue(change.OldValue, 0)
 				newVal := formatValue(change.NewValue, 0)
-				b.WriteString(fmt.Sprintf("~%s: %s → %s\n", change.Path, oldVal, newVal))
+				fmt.Fprintf(&b, "~%s: %s → %s\n", change.Path, oldVal, newVal)
 			}
 		}
 	}

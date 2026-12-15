@@ -311,18 +311,18 @@ func (d *differ) canCoerce(a, b *tree.Node) bool {
 	if d.opts.Coercions.BoolStrings {
 		if a.Kind == tree.KindString && b.Kind == tree.KindBool {
 			if a.Value.(string) == "true" {
-				return b.Value.(bool) == true
+				return b.Value.(bool)
 			}
 			if a.Value.(string) == "false" {
-				return b.Value.(bool) == false
+				return !b.Value.(bool)
 			}
 		}
 		if a.Kind == tree.KindBool && b.Kind == tree.KindString {
 			if b.Value.(string) == "true" {
-				return a.Value.(bool) == true
+				return a.Value.(bool)
 			}
 			if b.Value.(string) == "false" {
-				return a.Value.(bool) == false
+				return !a.Value.(bool)
 			}
 		}
 	}
