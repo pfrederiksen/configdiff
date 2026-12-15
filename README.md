@@ -872,7 +872,7 @@ The project maintains high test coverage (>80%) with comprehensive test suites:
 - **Unit Tests**: Table-driven tests for all core functionality
 - **Golden Tests**: Reference output files in `testdata/` for report formatting validation
 - **Integration Tests**: End-to-end scenarios covering real-world use cases
-- **CI/CD**: Automated testing on multiple Go versions (1.21, 1.22) with coverage enforcement
+- **CI/CD**: Automated testing on multiple Go versions (1.23, 1.24) with coverage enforcement
 
 Run tests:
 ```bash
