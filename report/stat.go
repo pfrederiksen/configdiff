@@ -95,18 +95,18 @@ func GenerateStat(changes []diff.Change) string {
 	}
 	
 	// Print summary
-	b.WriteString(fmt.Sprintf(" %d paths changed", len(paths)))
+	fmt.Fprintf(&b, " %d paths changed", len(paths))
 	if summary.Added > 0 {
-		b.WriteString(fmt.Sprintf(", %d additions(+)", summary.Added))
+		fmt.Fprintf(&b, ", %d additions(+)", summary.Added)
 	}
 	if summary.Removed > 0 {
-		b.WriteString(fmt.Sprintf(", %d deletions(-)", summary.Removed))
+		fmt.Fprintf(&b, ", %d deletions(-)", summary.Removed)
 	}
 	if summary.Modified > 0 {
-		b.WriteString(fmt.Sprintf(", %d modifications(~)", summary.Modified))
+		fmt.Fprintf(&b, ", %d modifications(~)", summary.Modified)
 	}
 	if summary.Moved > 0 {
-		b.WriteString(fmt.Sprintf(", %d moves(→)", summary.Moved))
+		fmt.Fprintf(&b, ", %d moves(→)", summary.Moved)
 	}
 	b.WriteString("\n")
 	

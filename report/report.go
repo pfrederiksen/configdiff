@@ -159,23 +159,23 @@ func formatChange(change diff.Change, opts Options) string {
 		coloredSymbol = symbol
 	}
 
-	b.WriteString(fmt.Sprintf("  %s %s", coloredSymbol, change.Path))
+	fmt.Fprintf(&b, "  %s %s", coloredSymbol, change.Path)
 
 	// Add values if requested
 	if opts.ShowValues {
 		switch change.Type {
 		case diff.ChangeTypeAdd:
 			val := formatValue(change.NewValue, opts.MaxValueLength)
-			b.WriteString(fmt.Sprintf(" = %s", green(val)))
+			fmt.Fprintf(&b, " = %s", green(val))
 
 		case diff.ChangeTypeRemove:
 			val := formatValue(change.OldValue, opts.MaxValueLength)
-			b.WriteString(fmt.Sprintf(" (was: %s)", red(val)))
+			fmt.Fprintf(&b, " (was: %s)", red(val))
 
 		case diff.ChangeTypeModify:
 			oldVal := formatValue(change.OldValue, opts.MaxValueLength)
 			newVal := formatValue(change.NewValue, opts.MaxValueLength)
-			b.WriteString(fmt.Sprintf(": %s → %s", red(oldVal), green(newVal)))
+			fmt.Fprintf(&b, ": %s → %s", red(oldVal), green(newVal))
 		}
 	}
 
